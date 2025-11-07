@@ -19,7 +19,7 @@ Then edit `.env` and set variables according to your needs.
 | `FRAPPE_PATH`     | Frappe framework path                            | https://github.com/frappe/frappe |                                                                  |
 | `FRAPPE_BRANCH`   | Frappe Branch                                    | `version-15`                     | See [Frappe releases](https://github.com/frappe/frappe/releases) |
 | `ERPNEXT_VERSION` | ERPNext release version                          | `v15.67.0`                       | Required although its never used                                 |
-| `DB_PASSWORD`     | Password for database root (MariaDB or Postgres) | `secure_password_123`            | Not needed if using `DB_PASSWORD_SECRETS_FILE`                   |
+| `DB_PASSWORD`     | Password for database root (MariaDB or Postgres) | `secure_password_123`            | Used as the MariaDB root password. Not needed if using `DB_PASSWORD_SECRETS_FILE`. |
 
 ---
 
@@ -67,6 +67,8 @@ SITES=`{any:.+}`
 | Variable                  | Purpose                          | Default                                  | When to Set                                     |
 | ------------------------- | -------------------------------- | ---------------------------------------- | ----------------------------------------------- |
 | `FRAPPE_SITE_NAME_HEADER` | Site name for multi-tenant setup | `$host` (resolved from request hostname) | When accessing by IP or need explicit site name |
+| `SITE_NAME`               | Site identifier used during `bench new-site` | — | Set when you want to keep the chosen site name in `.env` for reuse |
+| `ADMIN_PASSWORD`          | Administrator password for the new site     | — | Set before running `bench new-site` so the same value is reused |
 
 **Examples:**
 

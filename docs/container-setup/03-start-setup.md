@@ -3,11 +3,11 @@
 Once your compose file is ready, start all containers with a single command:
 
 ```bash
-docker compose -p frappe -f compose.custom.yaml up -d
+docker compose -p frappe -f compose.custom.yaml -f overrides/compose.mariadb.yaml up -d
 ```
 
 ```bash
-podman-compose --in-pod=1 --project-name frappe -f compose.custom.yaml up -d
+podman-compose --in-pod=1 --project-name frappe -f compose.custom.yaml -f overrides/compose.mariadb.yaml up -d
 ```
 
 The `-p` (or `--project-name`) flag names the project `frappe`, allowing you to easily reference and manage all containers together.
@@ -17,17 +17,17 @@ The `-p` (or `--project-name`) flag names the project `frappe`, allowing you to 
 Frappe is now running, but it's not yet configured. You need to create a site and install your apps.
 
 ```bash
-docker compose -p frappe exec backend bench new-site <sitename> --mariadb-user-host-login-scope='172.%.%.%'
+docker compose -p frappe exec backend bench new-site <sitename> --mariadb-root-password "$DB_PASSWORD" --admin-password "$ADMIN_PASSWORD" --mariadb-user-host-login-scope='172.%.%.%'
 docker compose -p frappe exec backend bench --site <sitename> install-app erpnext
 ```
 
 ```bash
 podman exec -ti erpnext_backend_1 /bin/bash
-bench new-site <sitename> --mariadb-user-host-login-scope='172.%.%.%'
+bench new-site <sitename> --mariadb-root-password "$DB_PASSWORD" --admin-password "$ADMIN_PASSWORD" --mariadb-user-host-login-scope='172.%.%.%'
 bench --site <sitename> install-app erpnext
 ```
 
-Replace `<sitename>` with your desired site name.
+Replace `<sitename>` with your desired site name. Use the values defined in your `.env` file for `DB_PASSWORD` and `ADMIN_PASSWORD`.
 
 > ## Understanding the MariaDB User Scope
 >
